@@ -33,7 +33,6 @@ if (list) {
   const start = (current - 1) * size;
   rows.forEach(row => row.hidden = true);
   matches.slice(start, start + size).forEach(row => row.hidden = false);
-  list.start = start + 1;
 
   function address(filter, number) {
     const url = new URL('papers.html', location.href);
@@ -43,7 +42,6 @@ if (list) {
     return url;
   }
 
-  document.querySelector('.count').textContent = english ? matches.length + ' papers' : '共 ' + matches.length + ' 篇';
   for (const tab of document.querySelectorAll('[data-filter]')) {
     tab.href = address(tab.dataset.filter, 1);
     if (tab.dataset.filter === type) tab.setAttribute('aria-current', 'true');
