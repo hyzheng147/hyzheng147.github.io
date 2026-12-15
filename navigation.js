@@ -31,6 +31,7 @@ if (list) {
   const pages = Math.ceil(matches.length / size);
   const current = Math.min(pages, Math.max(1, parseInt(params.get('page'), 10) || 1));
   const start = (current - 1) * size;
+  list.start = start + 1;
   rows.forEach(row => row.hidden = true);
   matches.slice(start, start + size).forEach(row => row.hidden = false);
 
@@ -46,18 +47,17 @@ if (list) {
     tab.href = address(tab.dataset.filter, 1);
     if (tab.dataset.filter === type) tab.setAttribute('aria-current', 'true');
   }
-  for (const pager of document.querySelectorAll('.pager')) {
-    function add(number, text, label) {
-      const link = document.createElement('a');
-      link.textContent = text;
-      link.setAttribute('aria-label', label);
-      if (number === current) link.setAttribute('aria-current', 'page');
-      if (number >= 1 && number <= pages) link.href = address(type, number);
-      else link.setAttribute('aria-disabled', 'true');
-      pager.append(link);
-    }
-    add(current - 1, '‹', english ? 'Previous page' : '上一页');
-    for (let n = 1; n <= pages; n++) add(n, n, english ? 'Page ' + n : '第 ' + n + ' 页');
-    add(current + 1, '›', english ? 'Next page' : '下一页');
+  const pager = document.querySelector('.pager');
+  function add(number, text, label) {
+    const link = document.createElement('a');
+    link.textContent = text;
+    link.setAttribute('aria-label', label);
+    if (number === current) link.setAttribute('aria-current', 'page');
+    if (number >= 1 && number <= pages) link.href = address(type, number);
+    else link.setAttribute('aria-disabled', 'true');
+    pager.append(link);
   }
+  add(current - 1, '‹', english ? 'Previous page' : '上一页');
+  for (let n = 1; n <= pages; n++) add(n, n, english ? 'Page ' + n : '第 ' + n + ' 页');
+  add(current + 1, '›', english ? 'Next page' : '下一页');
 }
