@@ -45,18 +45,18 @@ li+li{margin-top:10px}
 li p{font-size:14px;color:var(--muted);margin:3px 0 0}
 li p+p{margin-top:1px}
 b{color:var(--ink);font-weight:600}
-#teaching b{display:inline-block;min-width:5em}
-html[lang=en] #teaching b{min-width:9em}
 footer{justify-content:space-between;padding:12px 0 16px;font-size:14px;color:var(--muted)}
 .banner h1{font:700 17px/1.5 var(--font);padding:10px 0;color:var(--ink)}
 html[lang=en] .banner h1{letter-spacing:0}
 .banner:before{background-size:auto 135%;mask-image:linear-gradient(to left,#000 110px,transparent 205px)}
-.listing{padding:15px 0}
 @media(max-width:950px){
 nav{gap:4px}
 nav a{min-width:68px;padding:0 9px}
 .portrait{margin-right:1%}
 section{grid-template-columns:1fr;gap:12px}
+}
+@media(min-width:791px) and (max-width:850px){
+html[lang=en] nav a{padding:0 5px;font-size:14px}
 }
 @media(max-width:790px){
 .bar{height:auto;flex-wrap:wrap;padding:6px 0;gap:5px 0}
@@ -75,11 +75,13 @@ small{display:block;font-size:19px;margin:4px 0 0}
 .role,.identity p{font-size:14px}
 .identity [lang=zh] p{padding-right:92px}
 .links{font-size:14px;margin-top:12px;gap:5px 16px}
-#teaching b{display:block}
 }
 @media(max-width:380px){
 .portrait{width:70px}.identity [lang=zh] p,h1:not(.wrap){padding-right:80px}
 .brand{font-size:18px}nav a,.links,footer{font-size:13px}
+}
+@media(max-width:390px){
+html[lang=en] nav a{font-size:clamp(11px,3.35vw,13px)}
 }
 
 #papers h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -178,11 +180,20 @@ html[lang=en] .milestone{grid-template-columns:245px 1fr}
 html[lang=en] .legend{font-size:13px}
 }
 
-/* Student supervision */
-#students section{display:block;padding:18px 0 0;border:0}
-#students section:last-child{padding-bottom:21px}
-#students h2{display:flex;align-items:center;gap:16px;padding:0;margin-bottom:14px}
-#students h2:after{content:"";height:1px;flex:1;background:var(--rule)}
+/* Teaching and supervision */
+#teaching .banner h1{font-size:18px;padding:14px 0}
+#courses p{display:grid;grid-template-columns:90px 1fr;margin:0;align-items:baseline}
+#courses b{color:var(--blue);font-size:14px}
+.course-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+html[lang=en] .course-list{grid-template-columns:1fr}
+html[lang=en] #courses p{grid-template-columns:122px 1fr}
+@media(max-width:850px){
+  .course-list{grid-template-columns:1fr}
+}
+#teaching section{display:block;padding:16px 0 0;border:0;scroll-margin-top:57px}
+#teaching section:last-child{padding-bottom:21px}
+#teaching h2{display:flex;align-items:center;gap:16px;padding:0;margin-bottom:11px}
+#teaching h2:after{content:"";height:1px;flex:1;background:var(--rule)}
 .cohort{display:grid;grid-template-columns:68px 1fr;position:relative}
 .cohort h3{margin:0;color:var(--blue);font-size:19px;line-height:23px;font-variant-numeric:tabular-nums}
 .cohort h3:after{content:"";position:absolute;top:8px;left:64px;width:6px;height:6px;border:1px solid var(--blue);background:white;border-radius:50%}
@@ -205,8 +216,11 @@ html[lang=en] .category{grid-template-columns:1fr 110px}
 }
 @media(max-width:790px){
   .project-name [lang=zh]{word-break:keep-all;overflow-wrap:anywhere}
-  #students section{padding-top:14px}
-  #students h2{margin-bottom:9px}
+  #teaching .banner h1{padding:9px 0;font-size:17px}
+  #teaching section{padding-top:13px;scroll-margin-top:80px}
+  #teaching h2{margin-bottom:8px}
+  #courses p{grid-template-columns:69px 1fr}
+  html[lang=en] #courses p{grid-template-columns:102px 1fr}
   .cohort{display:block;padding-left:17px}
   .cohort h3{font-size:17px;margin-bottom:4px}
   .cohort h3:after{left:-4px}
@@ -220,9 +234,14 @@ html[lang=en] .category{grid-template-columns:1fr 110px}
   .destination div{font-size:14px}
 }
 
+@media(max-width:390px){
+  html[lang=en] #teaching .banner:before{left:64%;mask-image:linear-gradient(to left,#000 30%,transparent)}
+  html[lang=en] #courses p{grid-template-columns:1fr}
+}
+
 /* Research projects */
-:is(#grants,#students) .banner h1{font-size:20px;padding:20px 0}
-:is(#grants,#students) .banner:before{background-size:auto 155%;background-position:right 47%;mask-image:linear-gradient(to left,#000 110px,transparent clamp(145px,32vw,245px))}
+#grants .banner h1{font-size:20px;padding:20px 0}
+:is(#grants,#teaching) .banner:before{background-size:auto 155%;background-position:right 47%;mask-image:linear-gradient(to left,#000 110px,transparent clamp(145px,32vw,245px))}
 #grants .timeline{padding:20px 0}
 #grants .milestone{display:block}
 #grants h2{font-size:16px;line-height:23px;padding:0;text-wrap:pretty}
@@ -233,7 +252,7 @@ html[lang=en] .category{grid-template-columns:1fr 110px}
   #grants li:not(:last-child) .milestone:after{content:"";position:absolute;left:0;top:12px;bottom:-30px;border-left:1px solid #bccde1}
 }
 @media(max-width:790px){
-  :is(#grants,#students) .banner h1{font-size:18px;padding:12px 0}
+  #grants .banner h1{font-size:18px;padding:12px 0}
   #grants .timeline{padding:14px 0}
   #grants h2{font-size:15px}
   #grants h2 span[lang=zh]{word-break:keep-all;overflow-wrap:anywhere}
