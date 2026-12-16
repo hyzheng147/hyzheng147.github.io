@@ -169,43 +169,24 @@ nav a{white-space:nowrap}
 }
 @media(max-width:380px){nav a{font-size:13px}}
 
-/* Research projects. The desktop calendar has one track per month from January 2022. */
+/* Research projects */
 #grants .banner h1{font-size:20px;padding:20px 0}
 #grants .banner:before{background-size:auto 155%;background-position:right 47%;mask-image:linear-gradient(to left,#000 110px,transparent clamp(145px,32vw,245px))}
-.grant-list{padding:12px 0 0;font-variant-numeric:tabular-nums}
-.grant-head,.grant-list li{display:grid;grid-template-columns:minmax(0,1fr) 39%;column-gap:32px;margin:0}
-.grant-head{color:var(--muted);font-size:14px;align-items:center;padding:10px 0}
-.years{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:15px}
-.grant-list li{border-top:1px solid var(--rule)}
-.grant-info{align-self:center;padding:22px 0}
-.grant-info h2{font-size:16px;line-height:1.5;padding:0;text-wrap:pretty}
-html[lang=en] .grant-info h2{font-size:18px;line-height:1.3}
-.grant-info p{display:flex;align-items:baseline;margin-top:7px;color:var(--blue);font-size:14px}
-.grant-code{white-space:nowrap;display:inline-block;color:var(--muted);border-left:1px solid #cbd5df;margin-left:12px;padding-left:12px;line-height:1.1;letter-spacing:.03em}
-.period{display:grid;grid-template-columns:repeat(60,minmax(0,1fr));align-items:center;background:linear-gradient(to right,#e4eaf1 1px,transparent 1px) 0 0/20% 100%;box-shadow:inset -1px 0 #e4eaf1}
-.interval{white-space:nowrap;text-align:center;background:#e0edfb;border-left:3px solid var(--blue);border-radius:2px 5px 5px 2px;color:#123f74;font-size:15px;line-height:32px}
-@media(max-width:950px){
-  .grant-head,.grant-list li{grid-template-columns:minmax(0,1fr) 42%;column-gap:20px}
-  .interval{font-size:14px}
-  .grant-info h2 span[lang=zh]{word-break:keep-all}
+#grants .timeline{padding:20px 0}
+#grants .milestone{display:block}
+#grants h2{font-size:16px;line-height:23px;padding:0;text-wrap:pretty}
+#grants p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;color:var(--blue)}
+.grant-code{color:var(--muted);border-left:1px solid var(--rule);padding-left:12px;line-height:1.1;white-space:nowrap}
+@media(min-width:791px){
+  #grants li+li{padding-top:18px}
+  #grants li+li:before{display:none}
+  #grants li:not(:last-child) .milestone:after{content:"";position:absolute;left:0;top:12px;bottom:-30px;border-left:1px solid #bccde1}
 }
 @media(max-width:790px){
   #grants .banner h1{font-size:18px;padding:12px 0}
-  .grant-list{padding-top:0}
-  .grant-head{display:none}
-  .grant-list li{grid-template-columns:max-content 1fr;align-items:center;gap:7px 14px;padding:17px 0}
-  .grant-list li:first-child{border:0}
-  .grant-info,.grant-info p{display:contents}
-  .grant-info h2,.grant-info p>span[lang]{grid-column:1/-1}
-  .grant-info h2,html[lang=en] .grant-info h2{font-size:16px;text-wrap:pretty}
-  .grant-info h2 span[lang=zh]{word-break:keep-all}
-  .grant-info p>span[lang=en]{text-wrap:balance}
-  .grant-code{grid-area:3 / 2;margin:0;border:0;padding:0;white-space:normal;line-height:1.35}
-  .period{grid-area:3 / 1;display:block;background:none;box-shadow:none}
-  .interval{display:inline-block;padding:0 9px;line-height:23px;border-left-width:2px}
-}
-@media(max-width:360px){
-  .grant-list li{column-gap:8px}
-  .grant-info h2 span[lang=zh]{overflow-wrap:anywhere}
-  .grant-code,.interval{font-size:13px}
+  #grants .timeline{padding:14px 0}
+  #grants h2{font-size:15px}
+  #grants h2 span[lang=zh]{word-break:keep-all;overflow-wrap:anywhere}
+  #grants p{display:block}
+  .grant-code{display:block;border:0;padding:0;line-height:1.5}
 }
