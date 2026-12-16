@@ -112,11 +112,16 @@ small{display:block;font-size:19px;margin:4px 0 0}
 .title a{color:inherit}
 .citation{font-size:14px;margin-top:3px}
 .citation i{font-style:normal;color:inherit}
+#journals .title{color:var(--ink)}
+#journals .citation i{color:var(--blue)}
+#journals .title a:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline}
 .bottom{border-top:1px solid var(--rule);padding:5px 0}
 .bottom .links{margin:0}
 #chapters .citation div{margin-top:2px}
 #chapters .citation i{font-style:italic}
 #chapters .citation span{white-space:nowrap}
+#chapters+.legend{padding:6px 0}
+#chapters[hidden]+.legend{display:none}
 @media(max-width:1100px){
 .tools{display:block}
 .publication-tabs a{line-height:41px}
