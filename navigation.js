@@ -1,19 +1,20 @@
 const params = new URLSearchParams(location.search);
 const english = params.get('lang') === 'en';
-const switcher = document.getElementById('language');
-const alternate = new URL(location.href);
 if (english) {
   document.documentElement.lang = 'en';
   const title = document.querySelector('h1.wrap [lang="en"]');
   document.title = title ? title.textContent + ' | Hongyun Zheng' : 'Hongyun Zheng · 郑宏运 | Huazhong Agricultural University';
   for (const link of document.querySelectorAll('nav a, .brand')) link.search = '?lang=en';
-  alternate.searchParams.delete('lang');
-  switcher.hreflang = 'zh';
-} else {
-  alternate.searchParams.set('lang', 'en');
 }
-alternate.hash = '';
-switcher.href = alternate;
+
+for (const link of document.querySelectorAll('#language a')) {
+  const url = new URL(location.href);
+  if (link.hreflang === 'en') url.searchParams.set('lang', 'en');
+  else url.searchParams.delete('lang');
+  link.href = url;
+  if (link.hreflang === (english ? 'en' : 'zh')) link.setAttribute('aria-current', 'true');
+  else link.removeAttribute('aria-current');
+}
 
 // Keep earlier links to homepage sections working.
 if (document.getElementById('about')) {
