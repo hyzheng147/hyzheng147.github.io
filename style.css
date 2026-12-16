@@ -9,7 +9,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 header{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid var(--rule)}
 .bar,nav,.brand,.links,.links a,footer,.identity{display:flex;align-items:center}
 .bar{height:54px;gap:32px}
-.brand{font: bold 21px var(--font);letter-spacing:-.6px;gap:12px;color:var(--ink);margin-right:auto}
+.brand{font: bold 21px var(--font);letter-spacing:-.6px;color:var(--ink);margin-right:auto}
 nav{gap:32px}
 nav a{font-size:15px;color:var(--ink)}
 #language{font-size:15px;border-left:1px solid var(--rule);padding-left:25px;font-weight:600}
@@ -38,7 +38,6 @@ b{color:var(--ink);font-weight:600}
 #teaching b{display:inline-block;min-width:5em}
 html[lang=en] #teaching b{min-width:9em}
 footer{justify-content:space-between;padding:12px 0 16px;font-size:14px;color:var(--muted)}
-.brand img{width:30px;height:30px}
 nav a{padding:7px 0;border-bottom:2px solid transparent}
 nav a[aria-current]{border-color:var(--blue);color:var(--blue);font-weight:600}
 .banner h1{font:700 17px/1.5 var(--font);padding:10px 0;color:var(--ink)}
@@ -51,7 +50,7 @@ section{grid-template-columns:1fr;gap:12px}
 }
 @media(max-width:790px){
 .bar{height:auto;flex-wrap:wrap;padding:7px 0 0;gap:2px}
-.brand{font-size:19px;gap:8px}.brand img{width:26px;height:26px}
+.brand{font-size:19px}
 nav{order:3;width:100%;justify-content:space-between;gap:5px}nav a{font-size:14px}
 #language{padding-left:13px;font-size:14px}
 .intro:not(.banner):before{inset:0 0 0 54%;opacity:.48;background-size:auto 80%;background-position:left bottom}
