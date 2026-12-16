@@ -102,18 +102,16 @@ html[lang=en] .publication-tabs{min-width:368px}
 .pager a[aria-current],.pager a[aria-current]:hover{background:var(--blue);color:white}
 .pager a[aria-disabled]{opacity:.4}
 .pager a:first-child,.pager a:last-child{font-size:18px;line-height:1}
-.legend,.citation{color:var(--muted)}
+.legend{color:var(--muted)}
 .papers{font-size:15px;list-style:decimal;padding-left:2em}
 .papers li::marker{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
 .papers li{padding:7px 0 7px 5px;line-height:1.4;margin:0;overflow-wrap:anywhere}
 .papers li+li{border-top:1px solid #e9ebee}
 .title{font-weight:600;color:var(--blue)}
 .title a{color:inherit}
-.citation{font-size:14px;margin-top:3px}
+.title a:is(:hover,:focus-visible){text-decoration:underline}
+.citation{font-size:14px;margin-top:3px;color:#000}
 .citation i{font-style:normal;color:inherit}
-#journals .title{color:var(--ink)}
-#journals .citation,#journals .citation b{color:var(--blue)}
-#journals .title a:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline}
 .bottom{border-top:1px solid var(--rule);padding:5px 0}
 .bottom .links{margin:0}
 #chapters .citation div{margin-top:2px}
@@ -159,7 +157,7 @@ section+section{border-top:1px solid var(--rule)}
 .timeline li:first-child .milestone:before{background:var(--blue)}
 .timeline li:first-child .dates{color:var(--ink);font-weight:600}
 html[lang=en] .milestone{grid-template-columns:245px 1fr}
-.citation b{white-space:nowrap}
+.citation b{color:inherit;white-space:nowrap}
 .citation sup{font-size:1em;line-height:0;vertical-align:baseline;position:relative;top:-.18em;margin-left:1px}
 @media(max-width:950px){
 #research{gap:0}
