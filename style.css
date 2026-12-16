@@ -10,7 +10,7 @@ header{position:sticky;top:0;z-index:10;background:white;border-bottom:1px solid
 .bar,nav,.links,.links a,footer,.identity{display:flex;align-items:center}
 .bar{height:56px;justify-content:space-between;gap:16px;white-space:nowrap}
 .brand{font:bold 21px var(--font);letter-spacing:-.6px;color:var(--ink)}
-nav{gap:clamp(6px,1vw,16px)}
+nav{margin-left:auto;gap:clamp(6px,1vw,16px)}
 nav a{min-width:86px;padding:0 14px;font-size:15px;line-height:34px;text-align:center;color:var(--ink);border-radius:6px}
 #language{display:flex;align-items:center;background:#edf2f8;padding:3px;border-radius:7px;font-size:14px}
 #language a{min-width:52px;padding:0 10px;line-height:26px;border-radius:5px;color:var(--muted);text-align:center}
