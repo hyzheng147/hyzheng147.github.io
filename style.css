@@ -82,10 +82,17 @@ small{display:block;font-size:19px;margin:4px 0 0}
 .brand{font-size:18px}nav a,.links,footer{font-size:13px}
 }
 
-.tools,.bottom,.filters,.pager{display:flex;align-items:center}
-.tools,.bottom{gap:14px;padding:8px 0;flex-wrap:wrap}
-.tools{border-bottom:1px solid var(--rule)}
-.tools h1.wrap{margin:0;width:auto;font-size:17px;color:var(--ink);letter-spacing:0}
+#papers h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#papers [hidden]{display:none}
+.tools,.publication-tabs,.journal-tools,.bottom,.filters,.pager{display:flex;align-items:center}
+.tools{gap:22px;border-bottom:1px solid var(--rule)}
+.publication-tabs{gap:24px;white-space:nowrap}
+.publication-tabs a{position:relative;line-height:46px;color:var(--ink);font-size:15px}
+.publication-tabs a:hover,.publication-tabs a[aria-current]{color:var(--blue);text-decoration:none}
+.publication-tabs a[aria-current]{font-weight:700}
+.publication-tabs a[aria-current]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--blue)}
+.journal-tools{flex:1;gap:14px}
+.filters{border-left:1px solid var(--rule);padding-left:18px}
 .filters,.pager,.legend,.bottom .links{font-size:13px}
 .filters{gap:3px}
 .filters a,.pager a{display:grid;place-items:center;min-width:27px;height:27px;border-radius:4px}
@@ -107,9 +114,19 @@ small{display:block;font-size:19px;margin:4px 0 0}
 .citation i{font-style:normal;color:inherit}
 .bottom{border-top:1px solid var(--rule);padding:5px 0}
 .bottom .links{margin:0}
+#chapters .citation div{margin-top:2px}
+#chapters .citation i{font-style:italic}
+#chapters .citation span{white-space:nowrap}
+@media(max-width:1100px){
+.tools{display:block}
+.publication-tabs a{line-height:41px}
+.journal-tools{border-top:1px solid var(--rule);padding:6px 0}
+.filters{padding-left:0;border-left:0}
+}
 @media(max-width:790px){
-.tools,.bottom{gap:6px;padding:7px 0}
-.tools h1.wrap{font-size:16px}
+.journal-tools{gap:6px;flex-wrap:wrap}
+.publication-tabs{justify-content:space-between;gap:4px}
+.publication-tabs a{flex:auto;text-align:center;font-size:14px;line-height:38px}
 .filters a{padding:0 5px}
 .legend{margin-left:auto;font-size:12px}
 .pager{width:100%;justify-content:center;gap:2px}
@@ -118,7 +135,11 @@ small{display:block;font-size:19px;margin:4px 0 0}
 .papers li{padding:10px 0 10px 3px}
 .bottom .links{margin:2px auto}
 }
-@media(max-width:380px){.tools{gap:3px}.filters{gap:0}.filters a{padding:0 3px}.tools h1.wrap{font-size:14px}.filters,.legend{font-size:12px}}
+@media(max-width:380px){
+.publication-tabs a{font-size:13px}
+.filters{gap:0}.filters a{padding:0 3px}
+.filters,.legend{font-size:12px}
+}
 
 section+section{border-top:1px solid var(--rule)}
 .timeline{--col:142px}
@@ -150,9 +171,6 @@ html[lang=en] .milestone{grid-template-columns:245px 1fr}
 .milestone div{font-size:14px}
 .legend{white-space:nowrap}
 html[lang=en] .legend{font-size:13px}
-}
-@media(max-width:540px){
-html[lang=en] .tools .legend{order:1;margin:0}
 }
 
 /* Student supervision */

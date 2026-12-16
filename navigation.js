@@ -23,8 +23,25 @@ if (document.getElementById('about')) {
   if (destination) location.replace(destination + location.search);
 }
 
-const list = document.querySelector('.papers');
-if (list) {
+const publications = document.getElementById('papers');
+if (publications) {
+  const requested = params.get('section');
+  const section = ['chapters', 'media'].includes(requested) ? requested : 'journals';
+  for (const tab of publications.querySelectorAll('[data-section]')) {
+    const url = new URL(location.href);
+    url.hash = '';
+    if (tab.dataset.section === 'journals') url.searchParams.delete('section');
+    else url.searchParams.set('section', tab.dataset.section);
+    tab.href = url;
+    if (tab.dataset.section === section) tab.setAttribute('aria-current', 'page');
+    document.getElementById(tab.dataset.section).hidden = tab.dataset.section !== section;
+  }
+  publications.querySelector('.journal-tools').hidden = section !== 'journals';
+  publications.querySelector('.bottom').hidden = section !== 'journals';
+}
+
+const list = document.getElementById('journals');
+if (list && !list.hidden) {
   const size = 10;
   const type = ['zh','en'].includes(params.get('type')) ? params.get('type') : 'all';
   const rows = Array.from(list.children);
