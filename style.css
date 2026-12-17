@@ -196,30 +196,6 @@ html[lang=en] #courses p{grid-template-columns:122px 1fr}
 #teaching section:last-child{padding-bottom:18px}
 #teaching h2{display:flex;align-items:center;gap:16px;padding:0;margin-bottom:11px}
 #teaching h2:after{content:"";height:1px;flex:1;background:var(--rule)}
-.awards{display:grid;grid-template-columns:auto 1fr;gap:17px;align-items:center;background:var(--mist);padding:9px 16px;margin-bottom:13px;border-radius:6px}
-.awards h3{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:15px;margin:0;text-wrap:balance}
-.awards svg{flex:none}
-.awards small{display:block;font:normal 13px/1.5 var(--font);margin:0;color:var(--muted)}
-html[lang=en] .awards h3{max-width:255px;line-height:1.3}
-.awards ul{border-left:1px solid #c6d6e6;padding-left:17px}
-.awards li{display:grid;grid-template-columns:46px 1fr;align-items:baseline;line-height:22px}
-.awards li+li{margin-top:5px}
-.awards time{font-size:16px;font-weight:600}
-.awards a{justify-self:start;text-wrap:balance}
-.awards a:after{content:"\2060\2009↗";font:13px Arial,sans-serif}
-@media(min-width:370px) and (max-width:1000px){
-  .awards [lang=zh] small{display:inline;font:inherit;color:inherit}
-  .awards [lang=zh] small:after{content:" · "}
-}
-@media(max-width:1000px){
-  .awards{grid-template-columns:1fr;gap:8px;padding:10px 13px}
-  .awards h3{gap:7px}
-  .awards svg{width:19px;height:19px}
-  html[lang=en] .awards h3{max-width:none}
-  .awards ul{border:0;padding:0}
-  .awards li{grid-template-columns:41px 1fr}
-  .awards a [lang=zh]{word-break:keep-all;overflow-wrap:anywhere}
-}
 .cohort{display:grid;grid-template-columns:68px 1fr;position:relative}
 .cohort h3{margin:0;color:var(--blue);font-size:19px;line-height:23px;font-variant-numeric:tabular-nums}
 .cohort h3:after{content:"";position:absolute;top:8px;left:64px;width:6px;height:6px;border:1px solid var(--blue);background:white;border-radius:50%}
@@ -230,10 +206,14 @@ html[lang=en] .awards h3{max-width:255px;line-height:1.3}
 .cohort li{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:18px;line-height:23px}
 .cohort li+li{margin-top:8px}
 .project-name{text-wrap:pretty}
-.category{display:grid;grid-template-columns:1fr 82px;align-items:center;gap:22px;color:var(--muted);font-size:14px;text-align:right;white-space:nowrap}
-html[lang=en] .category{grid-template-columns:1fr 110px}
-.distinction{display:inline-flex;gap:5px;align-items:center;color:var(--blue);font-weight:600;justify-self:end}
+.project-name [lang=zh]{word-break:keep-all;overflow-wrap:anywhere}
+.category{display:grid;grid-template-columns:auto minmax(204px,auto);align-items:center;gap:16px;color:var(--muted);font-size:14px;text-align:right;white-space:nowrap}
+html[lang=en] .category{grid-template-columns:auto minmax(220px,auto)}
+.honors{display:flex;gap:16px}
+.distinction{display:inline-flex;gap:5px;align-items:center;color:var(--blue);font-weight:600;justify-self:start}
 .distinction:before{content:"";width:15px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 22' fill='none' stroke='%23174a83' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M5 12l-2 8 6-3 6 3-2-8'/%3E%3Ccircle cx='9' cy='8' r='6.5' fill='%23f1f6fb'/%3E%3Cpath d='m9 4 1.2 2.5 2.8.4-2 2 .5 2.7L9 10.3l-2.5 1.3.5-2.7-2-2 2.8-.4Z' stroke='none' fill='%23174a83'/%3E%3C/svg%3E")}
+.top-ten:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23174a83' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v5c0 4-2.7 7-6 7s-6-3-6-7V3ZM6 5H2c0 4 2 6 5 6m11-6h4c0 4-2 6-5 6M12 15v4m-4 2h8m-6 0 2-2 2 2'/%3E%3C/svg%3E");width:17px}
+.top-ten time{font-weight:400;color:var(--muted)}
 .destination{display:flex;align-items:baseline;gap:20px;line-height:23px}
 .destination b{font-size:17px;white-space:nowrap}
 @media(min-width:791px){
@@ -241,7 +221,6 @@ html[lang=en] .category{grid-template-columns:1fr 110px}
  .project-name:after{content:"";flex:auto;margin-left:17px;align-self:center;height:1px;background:repeating-linear-gradient(to right,#c4d1df 0 2px,transparent 2px 6px)}
 }
 @media(max-width:790px){
-  .project-name [lang=zh]{word-break:keep-all;overflow-wrap:anywhere}
   #teaching .banner h1{padding:9px 0;font-size:17px}
   #teaching section{padding-top:13px;scroll-margin-top:80px}
   #teaching h2{margin-bottom:8px}
@@ -255,8 +234,10 @@ html[lang=en] .category{grid-template-columns:1fr 110px}
   .cohort ul,.destination{padding-left:0}
   .cohort li,.destination{display:block}
   .cohort li{line-height:1.45}
-  .category{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:2px;font-size:13px;line-height:20px}
+  .category{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:2px;font-size:13px;line-height:20px}
+  .honors{gap:10px}
   .distinction:before{width:13px;height:16px}
+  .top-ten:before{width:15px}
   .destination div{font-size:14px}
 }
 
